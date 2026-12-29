@@ -10,7 +10,16 @@
         - type: server-stats
           servers:
             - type: local
-              name: Ubuntu           
+              name: Ubuntu
+              # Auto-detect is broken (glance#1074); hide-by-default also hides listed paths without hide: false.
+              hide-mountpoints-by-default: true
+              mountpoints:
+                /app/config: # on the system SSD
+                  name: SSD
+                  hide: false
+                /mnt/hdd:
+                  name: HDD
+                  hide: false
 
         - $include: speedtest.yml
 
